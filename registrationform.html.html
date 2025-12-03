@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hackathon 2025 - Event Portal</title>
+
+<style>
+/* ---------- 3 SECOND PRELOADER ---------- */
+#preloader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#0a0a0a;
+  z-index:9999;
+  transition: opacity 300ms ease, visibility 300ms ease;
+}
+
+#preloader.hidden {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.spinner {
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  border:6px solid rgba(255,255,255,0.12);
+  border-top-color: #00bfff;
+  animation: spin 0.9s linear infinite;
+  margin-bottom:12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#preloaderText {
+  color:#00bfff;
+  font-family:Arial, sans-serif;
+  font-weight:600;
+  letter-spacing:1px;
+  font-size:14px;
+  opacity:0.95;
+}
+
+/* ---------- Page Styles ----------- */
+:root{
+  --accent-1:#1e90ff;
+  --accent-2:#00bfff;
+  --card-bg:#1a1a1a;
+  --fg:#ffffff;
+}
+
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#0a0a0a;
+  color:var(--fg);
+  padding-top:120px;
+  overflow-x:hidden;
+  background-image:url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop");
+  background-size:cover;
+  background-position:center;
+}
+
+/* Header + nav */
+header{
+  padding:20px;
+  text-align:center;
+  background: linear-gradient(45deg,var(--accent-1),var(--accent-2));
+  font-size:28px;font-weight:bold;
+  position:fixed;top:0;width:100%;z-index:1000;
+}
+
+nav{
+  display:flex;justify-content:center;gap:30px;background:#111;padding:15px;
+  position:fixed;top:70px;width:100%;z-index:1000;
+}
+nav a{color:white;text-decoration:none;font-size:18px;transition:0.25s;}
+nav a:hover{transform:scale(1.08);color:var(--accent-1);}
+
+/* Sections */
+section { padding:40px; display:none; margin-top:20px; }
+#home { display:block; }
+
+/* Cards */
+.card {
+  background:var(--card-bg);
+  padding:20px;border-radius:12px;margin:20px auto;width:80%;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);transition:transform .18s;
+}
+.card:hover{ transform:translateY(-4px); }
+
+/* Inputs */
+input,select,button{
+  width:100%; padding:12px; border:2px solid #444;
+  margin-top:10px; border-radius:8px; font-size:16px;
+}
+button{ background:var(--accent-1); color:#fff; border:none; cursor:pointer; }
+button:hover{ transform:scale(1.02); background:#007acc; }
+
+/* Hero */
+.hero{
+  width:100%; height:320px; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  background:rgba(0,0,0,0.3);
+  border-radius:0 0 20px 20px;
+}
+.hero h1{ font-size:48px; margin:0; }
+.hero p{ font-size:20px; margin-top:10px; }
+
+.member-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.member-section{ border-radius:10px; padding:10px; background:#111; }
+
+/* Success Card */
+.success-card{ max-width:720px; margin:30px auto; padding:30px;
+  border-radius:14px; background:#111; color:white; }
+
+.neon-title{ font-size:28px; color:#00f0ff; }
+.neon-id{ font-size:20px; color:#ff5ef7; }
+.go-home{ background:linear-gradient(90deg,#7b61ff,#00d4ff); }
+
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+table td, table th{ border:1px solid #333; padding:10px; }
+
+#themeToggle{ position:fixed; top:30px; right:30px; background:#1e90ff; 
+  width:44px; height:44px; border-radius:50%; border:none; color:white;
+}
+@media (max-width:800px){
+  .member-grid{ grid-template-columns:1fr; }
+  .card{ width:94%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRELOADER (3 SEC) -->
+<div id="preloader">
+  <div class="spinner"></div>
+  <div id="preloaderText">HACKATHON LOADING...</div>
+</div>
+
+<header>BU HACKATHON 2025</header>
+
+<nav>
+  <a href="#" onclick="show('home')">Home</a>
+  <a href="#" onclick="show('register')">Register</a>
+  <a href="#" onclick="show('attendees')">Attendees</a>
+</nav>
+
+<button id="themeToggle">🌙</button>
+
+<section id="home">
+  <div class="hero">
+    <h1>BU Hackathon 2025</h1>
+    <p>Innovate • Code • Create</p>
+  </div>
+
+  <div class="card">
+    <h2>About the Hackathon</h2>
+    <p>Date: <b>5 December 2025</b></p>
+    <p>Venue: <b>German Hanger, Bennett University</b></p>
+    <p>Join India's most exciting 24-hour hackathon with innovation challenges, mentorship, and rewards.</p>
+    <button onclick="show('register')">Start Registration</button>
+  </div>
+
+  <div class="card">
+    <h2>Eligibility Criteria</h2>
+    <ul>
+      <li>College student</li>
+      <li>Basic programming knowledge</li>
+      <li>6 members (1 girl compulsory)</li>
+      <li>Bring laptop + ID</li>
+    </ul>
+  </div>
+</section>
+
+<section id="register">
+  <div class="card">
+    <h2>Team Registration Form</h2>
+
+    <form id="regForm">
+      <input type="text" id="teamName" placeholder="Team Name" required>
+
+      <div class="member-grid" id="membersContainer"></div>
+
+      <button type="submit">Submit Team</button>
+    </form>
+  </div>
+</section>
+
+<section id="success">
+  <div class="success-card">
+    <div style="font-size:48px">🎉</div>
+    <div class="neon-title">Registration Successful!</div>
+    <div id="successTeamName" class="neon-id"></div>
+    <div id="successRegID" class="neon-id"></div>
+    <div id="successMembers"></div>
+    <button class="go-home" id="backHomeBtn">Go Back</button>
+  </div>
+</section>
+
+<section id="attendees">
+  <div class="card">
+    <h2>Registered Teams</h2>
+    <table id="list"></table>
+  </div>
+</section>
+
+<script>
+/* ---------- SECTION SWITCH ---------- */
+function show(id){
+  document.querySelectorAll("section").forEach(s => s.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+
+/* ---------- MEMBER FIELDS ---------- */
+(function(){
+  let html="";
+  for(let i=1;i<=6;i++){
+    html += `
+    <div class="member-section">
+      <h4>Member ${i}${i===1?" (Girl Required)":""}</h4>
+      <input id="m${i}name" placeholder="Name" required>
+      <input id="m${i}email" placeholder="Email" required>
+      <input id="m${i}phone" placeholder="Phone" required>
+      <select id="m${i}gender" required>
+        <option value="">Gender</option>
+        <option>Female</option>
+        <option>Male</option>
+        <option>Other</option>
+      </select>
+      <select id="m${i}year" required>
+        <option value="">Year</option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>4th Year</option>
+      </select>
+    </div>`;
+  }
+  document.getElementById("membersContainer").innerHTML = html;
+})();
+
+const attendees = [];
+
+/* ---------- FORM SUBMIT ---------- */
+document.getElementById("regForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const teamName = teamName.value.trim();
+  if(!teamName){ alert("Enter team name"); return; }
+
+  const members = [];
+  let hasGirl=false;
+
+  for(let i=1;i<=6;i++){
+    const name = document.getElementById(`m${i}name`).value.trim();
+    const email = document.getElementById(`m${i}email`).value.trim();
+    const phone = document.getElementById(`m${i}phone`).value.trim();
+    const gender = document.getElementById(`m${i}gender`).value;
+    const year = document.getElementById(`m${i}year`).value;
+
+    if(!name || !email || !phone || !gender || !year){
+      alert("Fill all fields"); return;
+    }
+
+    if(gender === "Female") hasGirl = true;
+
+    members.push({name, email, phone, gender, year});
+  }
+
+  if(!hasGirl){
+    alert("At least 1 female member required!");
+    return;
+  }
+
+  const regID = "TEAM-" + Math.floor(Math.random()*90000+10000);
+
+  attendees.push({teamName, regID, members});
+
+  showSuccess(teamName, regID, members);
+});
+
+/* ---------- SUCCESS SCREEN ---------- */
+function showSuccess(name, id, members){
+  show("success");
+  successTeamName.textContent = `Team: ${name}`;
+  successRegID.textContent = `ID: ${id}`;
+  successMembers.innerHTML = members.map(m=>`${m.name} - ${m.year}`).join("<br>");
+}
+
+backHomeBtn.onclick = ()=> show("home");
+
+/* ---------- ATTENDEES TABLE ---------- */
+document.querySelector("a[onclick*='attendees']").onclick = ()=>{
+  const table = document.getElementById("list");
+  table.innerHTML = "<tr><th>Team</th><th>ID</th><th>Members</th></tr>";
+
+  attendees.forEach(t=>{
+    const mem = t.members.map(m=>`${m.name} (${m.year})`).join("<br>");
+    table.innerHTML += `<tr><td>${t.teamName}</td><td>${t.regID}</td><td>${mem}</td></tr>`;
+  });
+};
+
+/* ---------- THEME TOGGLE ---------- */
+themeToggle.onclick =()=>{
+  document.body.classList.toggle("dark");
+  themeToggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+};
+
+/* ---------- 3 SECOND PRELOADER TIMER ---------- */
+setTimeout(()=>{
+  const p = document.getElementById("preloader");
+  p.classList.add("hidden");
+  setTimeout(()=> p.remove(), 400);
+}, 3000);
+</script>
+
+</body>
+</html>
